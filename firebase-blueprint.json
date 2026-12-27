@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "SiteProject": {
+      "title": "SiteProject",
+      "description": "A user-owned AI-generated website project stored privately in the user's workspace.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning Google user."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the website (1-80 chars)."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Latest prompt used to generate or refine the website (1-1500 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Website style category identifier.",
+          "enum": ["saas", "portfolio", "store", "restaurant", "event", "bio", "tutor", "custom"]
+        },
+        "htmlContent": {
+          "type": "string",
+          "description": "Complete responsive single-file HTML/CSS/JS source code (<= 700KB)."
+        },
+        "slug": {
+          "type": "string",
+          "description": "Unique lowercase URL slug for sharing and deployment."
+        },
+        "aiEnabled": {
+          "type": "boolean",
+          "description": "Whether the built-in free AI assistant widget is injected into the site."
+        },
+        "aiPersona": {
+          "type": "string",
+          "description": "Role of the embedded site AI assistant.",
+          "enum": ["support", "guide", "sales", "tutor"]
+        },
+        "aiGreeting": {
+          "type": "string",
+          "description": "Welcome message displayed inside the embedded AI chat widget."
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether this project is currently published to published_sites."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Monotonically increasing revision number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "prompt",
+        "category",
+        "htmlContent",
+        "slug",
+        "aiEnabled",
+        "aiPersona",
+        "aiGreeting",
+        "published",
+        "version",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublishedSite": {
+      "title": "PublishedSite",
+      "description": "A deployed snapshot of a website accessible to any signed-in user holding its share slug.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the publisher who owns this deployed site."
+        },
+        "ownerName": {
+          "type": "string",
+          "description": "Public display name of the site creator (0-80 chars)."
+        },
+        "siteId": {
+          "type": "string",
+          "description": "Document ID of the source project under users/{ownerId}/sites."
+        },
+        "title": {
+          "type": "string",
+          "description": "Published website title (1-80 chars)."
+        },
+        "summary": {
+          "type": "string",
+          "description": "Short site summary shown in share cards (0-240 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Website category identifier.",
+          "enum": ["saas", "portfolio", "store", "restaurant", "event", "bio", "tutor", "custom"]
+        },
+        "htmlContent": {
+          "type": "string",
+          "description": "Published responsive HTML/CSS/JS source code (<= 700KB)."
+        },
+        "aiEnabled": {
+          "type": "boolean",
+          "description": "Whether the built-in AI assistant widget is active."
+        },
+        "aiPersona": {
+          "type": "string",
+          "description": "Persona of the built-in AI assistant.",
+          "enum": ["support", "guide", "sales", "tutor"]
+        },
+        "aiGreeting": {
+          "type": "string",
+          "description": "Initial greeting message of the embedded AI widget."
+        },
+        "version": {
+          "type": "integer",
+          "description": "Published version number."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total number of views from shared link opens."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial deployment."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of most recent deployment update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "ownerName",
+        "siteId",
+        "title",
+        "summary",
+        "category",
+        "htmlContent",
+        "aiEnabled",
+        "aiPersona",
+        "aiGreeting",
+        "version",
+        "views",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sites/{siteId}": {
+      "schema": { "$ref": "#/entities/SiteProject" },
+      "description": "Private user-owned website projects and drafts."
+    },
+    "/published_sites/{slug}": {
+      "schema": { "$ref": "#/entities/PublishedSite" },
+      "description": "Deployed website snapshots accessible by exact share slug."
+    }
+  }
+}

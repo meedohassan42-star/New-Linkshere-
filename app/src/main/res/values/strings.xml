@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">SiteForge</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_projects">Sites</string>
+    <string name="nav_explore">Open Link</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="build_website">Generate Website</string>
+    <string name="deploy_live">Deploy &amp; Share</string>
+    <string name="share_link">Share Link</string>
+    <string name="export_html">Export HTML</string>
+    <string name="copy_link">Copy Link</string>
+    <string name="copy_code">Copy Code</string>
+    <string name="unpublish">Unpublish</string>
+    <string name="open_site">Open Site</string>
+</resources>
